@@ -1,0 +1,86 @@
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>esthevandev</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./neomorphism.css" />
+  <link rel="stylesheet" href="./animations.css" />
+</head>
+<body>
+  <canvas id="bg"></canvas>
+
+  <main class="wrap">
+    <header class="brand">
+      <h1 class="brand__title">Bem-vindo</h1>
+      <p class="brand__subtitle">Entre para continuar</p>
+    </header>
+
+    <section class="card neo" id="login-card" aria-live="polite">
+      <div class="card__glow" aria-hidden="true"></div>
+      <form id="login-form" novalidate>
+        <div class="form__group">
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="voce@exemplo.com" required />
+          <p class="hint" id="email-hint"></p>
+        </div>
+
+        <div class="form__group">
+          <label for="password">Senha</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Sua senha" required minlength="6" />
+          <p class="hint" id="password-hint"></p>
+        </div>
+
+        <button class="btn neo-press" id="submit-btn" type="submit">
+          <span class="btn__label">Entrar</span>
+          <span class="btn__spinner" aria-hidden="true"></span>
+        </button>
+
+        <p class="form__status" id="form-status" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+
+  <script type="module">
+    import { setupThree } from './three-setup.js';
+    import { createParticles } from './particles.js';
+    import { setupParallax } from './parallax.js';
+    import { setupLogin } from './login.js';
+
+    const canvas = document.getElementById('bg');
+    const { scene, camera, renderer, clock, start, onResize } = setupThree(canvas);
+
+    const particles = createParticles();
+    scene.add(particles.points);
+
+    const update = (dt) => { particles.update(dt); };
+
+    start(update);
+
+    setupParallax({
+      camera,
+      element: document.getElementById('login-card'),
+      strength: 0.8,
+      cameraShift: 0.25
+    });
+
+    setupLogin();
+
+    window.addEventListener('resize', onResize);
+  </script>
+</body>
+</html>

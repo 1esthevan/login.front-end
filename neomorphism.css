@@ -1,0 +1,49 @@
+:root {
+  --neo-bg: #eef1f6;
+  --neo-highlight: rgba(255, 255, 255, 0.85);
+  --neo-shadow: rgba(0, 12, 32, 0.2);
+  --neo-inset: rgba(0, 0, 0, 0.12);
+}
+
+.neo {
+  background: var(--neo-bg);
+  box-shadow:
+    8px 8px 20px var(--neo-shadow),
+    -8px -8px 20px var(--neo-highlight);
+}
+
+.neo-press {
+  box-shadow:
+    6px 6px 14px var(--neo-shadow),
+    -6px -6px 14px var(--neo-highlight),
+    inset 0 0 0 rgba(0,0,0,0);
+  transition: transform 120ms ease, box-shadow 160ms ease;
+}
+.neo-press:hover { transform: translateY(-1px); }
+.neo-press:active {
+  transform: translateY(0);
+  box-shadow:
+    inset 8px 8px 14px var(--neo-inset),
+    inset -8px -8px 14px rgba(255,255,255,0.7);
+}
+
+input {
+  background: var(--neo-bg);
+  box-shadow:
+    inset 2px 2px 6px rgba(0,0,0,0.06),
+    inset -2px -2px 6px rgba(255,255,255,0.85);
+}
+input:focus {
+  box-shadow:
+    inset 2px 2px 6px rgba(0,0,0,0.06),
+    inset -2px -2px 6px rgba(255,255,255,0.85),
+    0 0 0 6px rgba(76, 111, 255, 0.08),
+    8px 8px 20px var(--neo-shadow),
+    -8px -8px 20px var(--neo-highlight);
+}
+
+.card::after {
+  content: ""; position: absolute; left: 10%; right: 10%; bottom: -18px; height: 24px; filter: blur(10px);
+  background: radial-gradient(50% 70% at 50% 30%, rgba(0,0,0,0.15), transparent 70%);
+  z-index: -1;
+}
